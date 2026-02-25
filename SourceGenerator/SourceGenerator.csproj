@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+	
+  <ItemGroup>
+    <PackageReference Include="ProtimeSourceGenerator" Version="1.0.0.27" />
+  </ItemGroup>
+
+	<PropertyGroup>
+		<EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
+		<CompilerGeneratedFilesOutputPath>Generated</CompilerGeneratedFilesOutputPath>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!--
+	  The Generated folder is excluded from the project, otherwise it causes compile errors. It is still checked into source control, purely for reviewing purposes.
+	  In a real application, I would not do this. Because in addition to importing the Source Generator NuGet package, you'd have to add this configuration to each project.
+	  In a real application you should be able to just trust the compiler / generator.
+	  -->
+		<Compile Remove="$(CompilerGeneratedFilesOutputPath)/**/*.cs" />
+	</ItemGroup>
+
+</Project>
